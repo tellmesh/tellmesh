@@ -114,6 +114,10 @@ jobs:
               git clone --depth=1 "https://github.com/tellmesh/${repo}.git" "../${repo}"
             fi
           done
+          if [ ! -f "../uri2ops/uri2ops/operator/graph_bridge.py" ]; then
+            git -C ../uri2ops fetch --depth=1 origin ticket/001-track-missing-operator-graph-bridge \
+              && git -C ../uri2ops checkout FETCH_HEAD -- uri2ops/operator/graph_bridge.py
+          fi
 
       - uses: astral-sh/setup-uv@v5
         with:
@@ -126,12 +130,16 @@ jobs:
       - name: Install dependencies (uv sibling workspace + browser)
         run: |
           uv sync --extra dev --extra browser && git checkout -- uv.lock
+          rm -rf examples/21_touri_voice/*.egg-info
+          VENV_SITE="$(.venv/bin/python -c 'import site; print(site.getsitepackages()[0])')"
+          HOST_SITE="$(python3 -c 'import site; print(site.getsitepackages()[0])')"
+          printf 'import site; site.addsitedir(%r)\n' "$VENV_SITE" > "$HOST_SITE/tellmesh-ci-venv.pth"
           uv run playwright install --with-deps chromium
 
       - name: Run examples tests
         env:
           HYPERVISOR_WWW_DIR: ${{ github.workspace }}/../www
-        run: uv run pytest -p no:wellmanifest_governance -m "not real" tests/examples -q
+        run: uv run pytest -p no:wellmanifest_governance -m "not real and not docker" tests/examples -q
 
   www-docker:
     name: WWW Docker smoke
