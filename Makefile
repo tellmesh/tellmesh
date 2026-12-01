@@ -141,10 +141,10 @@ scan-http:
 	python -m uri3.cli scan http
 
 scan-ssh:
-	HYPERVISOR_SSH_PASSWORD=$${HYPERVISOR_SSH_PASSWORD:-deploy} python -m uri3.cli scan ssh
+	python -m uri3.cli scan ssh
 
 scan-all:
-	HYPERVISOR_SSH_PASSWORD=$${HYPERVISOR_SSH_PASSWORD:-deploy} python -m uri3.cli scan --all
+	python -m uri3.cli scan --all
 
 evolution-check:
 	python -m hypervisor.evolution.cli examples/08_evolution/proposals/add_orders_agent.yaml examples/08_evolution/proposals/add_invoices_agent.yaml

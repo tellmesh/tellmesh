@@ -10,7 +10,7 @@ spec:
   version: 1
 
   defaults:
-    password: env://HYPERVISOR_SSH_PASSWORD
+    password: vault://uritime.urtlog/urn:tellmesh:cred:hypervisor-ssh-password
 
   profiles:
     docker_testenv:
@@ -18,4 +18,4 @@ spec:
         user: deploy
         host: localhost
         port: 2222
-      password: env://HYPERVISOR_SSH_PASSWORD
+      password: vault://uritime.urtlog/urn:tellmesh:cred:hypervisor-ssh-password

@@ -1,0 +1,86 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-002",
+  "summary": "Switch TellMesh SSH and LLM credential configs from env URI to urtlog UrnVault refs",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-002/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "config/ssh.uri.yaml",
+    "config/deployments.uri.yaml",
+    "config/uri3.uri.yaml",
+    "Makefile",
+    "tests/hypervisor/test_runtime_state.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "249b215d35589a5bd88532e5e1ff6acd26084893",
+    "targetBranch": "main",
+    "outcome": "Replace plaintext env:// credential references and Makefile deploy password fallback in TellMesh configs with opaque vault://uritime.urtlog/urn:tellmesh:cred:* references.",
+    "nonGoals": [
+      "Do not embed plaintext secret values in configuration files or Makefile recipes"
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 25,
+    "budgets": {
+      "maxImplementationFiles": 9,
+      "maxAffectedComponents": 3,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Switch TellMesh SSH and OpenRouter credential configs from plaintext env:// references and Makefile deploy password fallback to URTLog UrnVault vault:// references.",
+      "components": [
+        {
+          "name": "tellmesh-config",
+          "paths": [
+            "config/**",
+            "Makefile",
+            "tests/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "TellMesh SSH and OpenRouter credential configs use vault://uritime.urtlog/urn:tellmesh:cred:* references"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert ticket branch PR."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m pytest -q tests/hypervisor/test_runtime_state.py"
+        ],
+        "evidence": "project/ticket-002/README.md"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-002/README.md"
+      }
+    ]
+  }
+}
