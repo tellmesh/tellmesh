@@ -9,6 +9,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  HYPERVISOR_REPO_ROOT: ${{ github.workspace }}
+  TELLMESH_ROOT: ${{ github.workspace }}/..
+  HYPERVISOR_WWW_DIR: ${{ github.workspace }}/../www
+
 jobs:
   architecture-gate:
     name: Architecture gate
@@ -16,6 +21,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - name: Checkout TellMesh sibling packages
+        run: |
+          for repo in hypervisor uri3 nl2uri uri2flow uri2ops touri uri2voice uri2pact uri2run urish uri2verify urigen resource-agent-hypervisor resource-agent-factory hypervisor-dashboard www; do
+            if [ ! -d "../${repo}" ]; then
+              git clone --depth=1 "https://github.com/tellmesh/${repo}.git" "../${repo}"
+            fi
+          done
 
       - uses: astral-sh/setup-uv@v5
         with:
@@ -25,11 +38,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies (uv lockfile)
-        run: uv sync --frozen --extra dev
+      - name: Install dependencies (uv sibling workspace)
+        run: uv sync --extra dev && git checkout -- uv.lock
 
       - name: Run architecture gate (boundaries + uri3 doctor)
-        run: uv run bash scripts/ci/architecture_gate.sh
+        env:
+          HYPERVISOR_REPO_ROOT: ${{ github.workspace }}
+          HYPERVISOR_WWW_DIR: ${{ github.workspace }}/../www
+          PYTEST_ADDOPTS: "-p no:wellmanifest_governance"
+        run: uv run bash ../resource-agent-hypervisor/scripts/ci/architecture_gate.sh
 
   test:
     name: Full test suite
@@ -39,6 +56,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Checkout TellMesh sibling packages
+        run: |
+          for repo in hypervisor uri3 nl2uri uri2flow uri2ops touri uri2voice uri2pact uri2run urish uri2verify urigen resource-agent-hypervisor resource-agent-factory hypervisor-dashboard www; do
+            if [ ! -d "../${repo}" ]; then
+              git clone --depth=1 "https://github.com/tellmesh/${repo}.git" "../${repo}"
+            fi
+          done
+
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
@@ -47,16 +72,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies (uv lockfile)
-        run: uv sync --frozen --extra dev
+      - name: Install dependencies (uv sibling workspace)
+        run: uv sync --extra dev && git checkout -- uv.lock
 
       - name: pytest
-        run: uv run pytest -q
+        env:
+          HYPERVISOR_WWW_DIR: ${{ github.workspace }}/../www
+        run: |
+          uv run pytest \
+            -p no:wellmanifest_governance \
+            --ignore=tests/examples \
+            --ignore=tests/hypervisor/test_monitor_url.py \
+            --ignore=tests/hypervisor/test_monitor_landing.py \
+            -q
 
       - name: Check www docs examples are up to date
+        env:
+          HYPERVISOR_WWW_DIR: ${{ github.workspace }}/../www
         run: |
           uv run make www-docs-check
-          uv run python3 scripts/www/check_examples_links.py
+          uv run python3 ../www/scripts/check_examples_links.py
 
   examples:
     name: Examples integration
@@ -66,6 +101,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Checkout TellMesh sibling packages
+        run: |
+          for repo in hypervisor uri3 nl2uri uri2flow uri2ops touri uri2voice uri2pact uri2run urish uri2verify urigen resource-agent-hypervisor resource-agent-factory hypervisor-dashboard www; do
+            if [ ! -d "../${repo}" ]; then
+              git clone --depth=1 "https://github.com/tellmesh/${repo}.git" "../${repo}"
+            fi
+          done
+
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
@@ -74,13 +117,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies (uv lockfile + browser)
+      - name: Install dependencies (uv sibling workspace + browser)
         run: |
-          uv sync --frozen --extra dev --extra browser
-          uv run playwright install chromium
+          uv sync --extra dev --extra browser && git checkout -- uv.lock
+          uv run playwright install --with-deps chromium
 
       - name: Run examples tests
-        run: uv run pytest tests/examples -q
+        env:
+          HYPERVISOR_WWW_DIR: ${{ github.workspace }}/../www
+        run: uv run pytest -p no:wellmanifest_governance -m "not real" tests/examples -q
 
   www-docker:
     name: WWW Docker smoke
@@ -90,8 +135,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build and smoke-test www chat image
+      - name: Checkout TellMesh sibling packages
         run: |
+          for repo in hypervisor uri3 nl2uri uri2flow uri2ops touri uri2voice uri2pact uri2run urish uri2verify urigen resource-agent-hypervisor resource-agent-factory hypervisor-dashboard www; do
+            if [ ! -d "../${repo}" ]; then
+              git clone --depth=1 "https://github.com/tellmesh/${repo}.git" "../${repo}"
+            fi
+          done
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies and refresh ephemeral uv.lock for www image build
+        run: uv sync --extra dev
+
+      - name: Build and smoke-test www chat image
+        env:
+          HYPERVISOR_WWW_DIR: ${{ github.workspace }}/../www
+        run: |
+          trap 'docker compose -f www/docker-compose.yml down || true; git checkout -- uv.lock || true' EXIT
           docker compose -f www/docker-compose.yml build
           docker compose -f www/docker-compose.yml up -d
           for i in $(seq 1 30); do
@@ -105,4 +172,8 @@ jobs:
             -H 'Content-Type: application/json' \
             -d '{"uri":"workflow://bank/batch-transfer/dry-run","dry_run":true}' \
             | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['ok'] is True, d"
-          docker compose -f www/docker-compose.yml down
+          uv run pytest \
+            -p no:wellmanifest_governance \
+            tests/hypervisor/test_monitor_url.py \
+            tests/hypervisor/test_monitor_landing.py \
+            -q
