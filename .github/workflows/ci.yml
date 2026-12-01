@@ -132,8 +132,7 @@ jobs:
           uv sync --extra dev --extra browser && git checkout -- uv.lock
           rm -rf examples/21_touri_voice/*.egg-info
           VENV_SITE="$(.venv/bin/python -c 'import site; print(site.getsitepackages()[0])')"
-          HOST_SITE="$(python3 -c 'import site; print(site.getsitepackages()[0])')"
-          printf 'import site; site.addsitedir(%r)\n' "$VENV_SITE" > "$HOST_SITE/tellmesh-ci-venv.pth"
+          python3 -c 'import pathlib, site, sys; pathlib.Path(site.getsitepackages()[0], "tellmesh-ci-venv.pth").write_text(f"import site; site.addsitedir({sys.argv[1]!r})\n", encoding="utf-8")' "$VENV_SITE"
           uv run playwright install --with-deps chromium
 
       - name: Run examples tests
