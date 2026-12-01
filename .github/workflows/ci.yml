@@ -9,6 +9,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  HYPERVISOR_REPO_ROOT: ${{ github.workspace }}
+  TELLMESH_ROOT: ${{ github.workspace }}/..
+  HYPERVISOR_WWW_DIR: ${{ github.workspace }}/../www
+
 jobs:
   architecture-gate:
     name: Architecture gate
@@ -38,6 +43,7 @@ jobs:
 
       - name: Run architecture gate (boundaries + uri3 doctor)
         env:
+          HYPERVISOR_REPO_ROOT: ${{ github.workspace }}
           HYPERVISOR_WWW_DIR: ${{ github.workspace }}/../www
           PYTEST_ADDOPTS: "-p no:wellmanifest_governance"
         run: uv run bash ../resource-agent-hypervisor/scripts/ci/architecture_gate.sh
