@@ -20,7 +20,8 @@ def test_build_run_plan_includes_env_and_runtime_paths():
     deployment = resolve_deployment("weather-map-agent.local")
     plan = build_run_plan(deployment)
     assert plan["env"]["RESOURCE_RUNTIME_URL"] == "http://localhost:8000"
-    assert plan["env"]["OPENROUTER_API_KEY"] == "env://OPENROUTER_API_KEY"
+    key_ref = plan["env"]["OPENROUTER_API_KEY"]
+    assert key_ref.startswith("vault://uritime.urtlog/") and key_ref.endswith("urn:tellmesh:cred:openrouter-api-key")
     assert "runtime_state_path" in plan
     assert plan["log_uri"].startswith("log://")
 
