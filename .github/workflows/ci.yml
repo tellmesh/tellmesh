@@ -39,7 +39,10 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies (uv sibling workspace)
-        run: uv sync --extra dev && git checkout -- uv.lock
+        run: |
+          uv sync --extra dev && git checkout -- uv.lock
+          rm -rf examples/21_touri_voice/*.egg-info
+          uv run python3 ../www/scripts/build_examples_docs.py
 
       - name: Run architecture gate (boundaries + uri3 doctor)
         env:
@@ -73,7 +76,10 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies (uv sibling workspace)
-        run: uv sync --extra dev && git checkout -- uv.lock
+        run: |
+          uv sync --extra dev && git checkout -- uv.lock
+          rm -rf examples/21_touri_voice/*.egg-info
+          uv run python3 ../www/scripts/build_examples_docs.py
 
       - name: pytest
         env:
@@ -152,7 +158,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies and refresh ephemeral uv.lock for www image build
-        run: uv sync --extra dev
+        run: |
+          uv sync --extra dev
+          sed -i 's|editable = "../|editable = "tellmesh/|g' uv.lock
 
       - name: Build and smoke-test www chat image
         env:
