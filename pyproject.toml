@@ -134,7 +134,7 @@ hypervisor_dashboard_agent = ["templates/*", "static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--import-mode=importlib"
+addopts = "--import-mode=importlib -p wellmanifest_governance"
 filterwarnings = [
     "ignore:Using `httpx` with `starlette.testclient` is deprecated",
 ]
@@ -202,3 +202,8 @@ analysis_mode = "byok"
 full_history = true
 max_commits = 500
 badge_color_thresholds = { low = 1.0, medium = 5.0, high = 10.0, critical = 50.0 }
+
+[tool.wellmanifest]
+standard = "0.20.168"
+revision = "b7d2de9ad8d1e993262d99cd92d89dfede23a116"
+gate = "project/governance-check.sh"
