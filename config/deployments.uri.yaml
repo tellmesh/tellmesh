@@ -17,9 +17,9 @@ spec:
     weather-map-agent.local:
       env:
         RESOURCE_RUNTIME_URL: http://localhost:8000
-        OPENROUTER_API_KEY: env://OPENROUTER_API_KEY
+        OPENROUTER_API_KEY: vault://uritime.urtlog/urn:tellmesh:cred:openrouter-api-key
     weather-map-agent.ssh-dev:
       env:
         RESOURCE_RUNTIME_URL: http://localhost:8000
       ssh:
-        password: env://HYPERVISOR_SSH_PASSWORD
+        password: vault://uritime.urtlog/urn:tellmesh:cred:hypervisor-ssh-password
