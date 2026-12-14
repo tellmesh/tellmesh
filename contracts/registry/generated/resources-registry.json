@@ -1,0 +1,168 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://dashboard/incident/{incident_id}/explain",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://dashboard/incident/{incident_id}/explain"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://dashboard/process/agent/{agent_id}/latest",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://dashboard/process/agent/{agent_id}/latest"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://dashboard/repair/agent/{agent_id}/diagnosis",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://dashboard/repair/agent/{agent_id}/diagnosis"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://dashboard/workflow/{workflow_id}/timeline",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://dashboard/workflow/{workflow_id}/timeline"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://generuj-mape-pogody-dwa-tygodnie-do-przodu-w-html/result/{id}",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://generuj-mape-pogody-dwa-tygodnie-do-przodu-w-html/result/{id}"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://invoices/{invoice_id}",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://invoices/{invoice_id}"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://invoices/{invoice_id}/events",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://invoices/{invoice_id}/events"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://users/{user_id}",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://users/{user_id}"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://users/{user_id}/roles",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://users/{user_id}/roles"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://weather/forecast/{place}/{days}",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://weather/forecast/{place}/{days}"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "resource://weather/maps/{place}/forecast/{days}",
+      "source_id": "TELLMESH_RESOURCES",
+      "source_kind": "soa-service",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-resources"
+      ],
+      "uri": "resource://weather/maps/{place}/forecast/{days}"
+    }
+  ],
+  "entry_count": 11,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "TELLMESH_RESOURCES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "contracts/registry/tellmesh.registry.policy",
+  "spec_sha256": "sha256:8cb8a4c61fa0f0cddb0a2ba0d2bef2d639ea732d7620aa7b1e1de763d81eb400",
+  "target_schema": "wellmanifest.scope/service-catalog/v1",
+  "ttl": null
+}
