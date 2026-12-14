@@ -1,0 +1,614 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "analyze_screenshot",
+      "name": "analyze_screenshot",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "analysis://screenshots/analyze"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "apply_remote_deploy",
+      "name": "apply_remote_deploy",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "deploy://agents/apply"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "assign_user_role",
+      "name": "assign_user_role",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "poa-process://assign_user_role"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "capture_and_analyze",
+      "name": "capture_and_analyze",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "workflow://screenshots/capture-and-analyze"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "create_invoice",
+      "name": "create_invoice",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "poa-process://create_invoice"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "create_user",
+      "name": "create_user",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "poa-process://create_user"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "deploy_verify_start",
+      "name": "deploy_verify_start",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "workflow://agents/deploy-verify-start"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "generate_weather_map",
+      "name": "generate_weather_map",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "poa-process://generate_weather_map"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "incident_explain",
+      "name": "incident_explain",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "resource://dashboard/incident/{incident_id}/explain"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "observe_desktop",
+      "name": "observe_desktop",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "screen://desktop/observe"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "plan_remote_deploy",
+      "name": "plan_remote_deploy",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "deploy://agents/plan"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "process_view",
+      "name": "process_view",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "resource://dashboard/process/agent/{agent_id}/latest"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "programmer_session",
+      "name": "programmer_session",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "workflow://desktop/programmer-session"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_device_status",
+      "name": "read_device_status",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "device://device/sensor-1/status"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_device_status",
+      "name": "read_device_status",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "device://device/sensor-1/status"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_device_status",
+      "name": "read_device_status",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "device://device/sensor-1/status"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_device_status",
+      "name": "read_device_status",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "device://device/sensor-1/status"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_invoice",
+      "name": "read_invoice",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "resource://invoices/{invoice_id}"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_invoice_events",
+      "name": "read_invoice_events",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "resource://invoices/{invoice_id}/events"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_markpact_source",
+      "name": "read_markpact_source",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "file:///app/agents/generated/codex_nl_plan_agent/README.md"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_markpact_source",
+      "name": "read_markpact_source",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "file:///home/tom/github/tellmesh/tellmesh/agents/generated/codex_nl_smoke_agent/README.md"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_markpact_source",
+      "name": "read_markpact_source",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "file:///home/tom/github/tellmesh/tellmesh/agents/generated/codex_uri_smoke_agent/README.md"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_markpact_source",
+      "name": "read_markpact_source",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "file://agents/generated/schema_collab_agent/README.md"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_robot_state",
+      "name": "read_robot_state",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "robot://robot/amr-1/state"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_user",
+      "name": "read_user",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "resource://users/{user_id}"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_user_roles",
+      "name": "read_user_roles",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "resource://users/{user_id}/roles"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "read_weather_map",
+      "name": "read_weather_map",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "resource://weather/maps/{place}/forecast/{days}"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "repair_action",
+      "name": "repair_action",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "repair://agent/{agent_id}/apply"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "repair_diagnose",
+      "name": "repair_diagnose",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "resource://dashboard/repair/agent/{agent_id}/diagnosis"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "run",
+      "name": "run",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "poa-process://run"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "run_cron_monitor",
+      "name": "run_cron_monitor",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "cron://www/monitor/landing"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "run_cron_monitor",
+      "name": "run_cron_monitor",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "poa-process://run_cron_monitor"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "run_cron_monitor",
+      "name": "run_cron_monitor",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "poa-process://run_cron_monitor"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "run_cron_monitor",
+      "name": "run_cron_monitor",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "cron://www/monitor/landing"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "scheduled_capture_analysis",
+      "name": "scheduled_capture_analysis",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "cron://screenshots/capture-analysis/every-5-min"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "start_remote_agent",
+      "name": "start_remote_agent",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "deploy://agents/start"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "type_on_desktop",
+      "name": "type_on_desktop",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "input://desktop/type"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "uri_call",
+      "name": "uri_call",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "hypervisor://dashboard/uri/call"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "verify_remote_agent",
+      "name": "verify_remote_agent",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "deploy://agents/verify"
+    },
+    {
+      "content_sha256": "sha256:8c8f142e46213cf5226ae05265aa82f403b01f5fd7e29701c6f138c498cc1429",
+      "effects": [
+        "read"
+      ],
+      "id": "workflow_timeline",
+      "name": "workflow_timeline",
+      "source_id": "TELLMESH_CAPABILITIES",
+      "source_kind": "poa-process",
+      "source_path": "output/contract_registry.resolved.json",
+      "tags": [
+        "source:tellmesh-capabilities"
+      ],
+      "uri": "resource://dashboard/workflow/{workflow_id}/timeline"
+    }
+  ],
+  "entry_count": 40,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "TELLMESH_CAPABILITIES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "contracts/registry/tellmesh.registry.policy",
+  "spec_sha256": "sha256:8cb8a4c61fa0f0cddb0a2ba0d2bef2d639ea732d7620aa7b1e1de763d81eb400",
+  "target_schema": "wellmanifest.poa/registry/v1",
+  "ttl": null
+}

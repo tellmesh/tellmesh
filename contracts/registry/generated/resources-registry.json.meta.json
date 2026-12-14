@@ -1,0 +1,16 @@
+{
+  "artifactSha256": "sha256:3b074ce9238f831a2d0f2dcbd1f2f271bdde7358dda21c84fae493017a2fa837",
+  "entryCount": 11,
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "TELLMESH_RESOURCES_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:046ae8a04143cdc22b438f272351e3957061c62729e62f7a9f3c0ad4bf8d82a0",
+  "source": "contracts/registry/tellmesh.registry.policy",
+  "specSha256": "sha256:8cb8a4c61fa0f0cddb0a2ba0d2bef2d639ea732d7620aa7b1e1de763d81eb400",
+  "target": "contracts/registry/generated/resources-registry.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.scope/service-catalog/v1"
+}

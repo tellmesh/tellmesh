@@ -1,0 +1,59 @@
+DOCUMENT TELLMESH_CONTRACT_REGISTRY
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 compilation for tellmesh/tellmesh resolved resources and capabilities"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE TELLMESH_RESOURCES
+  KIND = "soa-service"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "resources"
+  ROOTS = ["output/contract_registry.resolved.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+SOURCE TELLMESH_CAPABILITIES
+  KIND = "poa-process"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "capabilities"
+  ROOTS = ["output/contract_registry.resolved.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION TELLMESH_RESOURCES_V1
+  SCHEMA = "wellmanifest.scope/service-catalog/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "contracts/registry/generated/resources-registry.json"
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["uri"]
+END
+
+PROJECTION TELLMESH_CAPABILITIES_V1
+  SCHEMA = "wellmanifest.poa/registry/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "contracts/registry/generated/capabilities-registry.json"
+  ALSO_EMIT = ["toon@1"]
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["id"]
+END
+
+RULE TELL-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE
+DO RECORD REASON = "SECRET_OR_SYMLINK_FORBIDDEN"
+
+RULE TELL-RES-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND SOURCE.ID = "TELLMESH_RESOURCES"
+DO INCLUDE TARGET = TELLMESH_RESOURCES_V1 TAG = "source:tellmesh-resources"
+
+RULE TELL-CAP-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND SOURCE.ID = "TELLMESH_CAPABILITIES"
+DO INCLUDE TARGET = TELLMESH_CAPABILITIES_V1 TAG = "source:tellmesh-capabilities"
+
+ASSERT UNIQUE(TELLMESH_RESOURCES_V1, "uri")
+ASSERT COUNT(TELLMESH_CAPABILITIES_V1) >= 1
+ASSERT ALL_HAVE(TELLMESH_RESOURCES_V1, ["source_id", "content_sha256", "uri"])
+ASSERT ALL_HAVE(TELLMESH_CAPABILITIES_V1, ["source_id", "content_sha256", "id", "uri"])
